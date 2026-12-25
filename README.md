@@ -1,7 +1,7 @@
 # solar_project
 
-**An off-grid, diy solar charging system. **
-_Project Motivation:_ Marcus Horenstein (project author) is a freshman electrical engineering student @Purdue University pursuing a career in power generation/transmission or embedded systems. The project is a learning experience for both fields.
+**An off-grid, diy solar charging system.** \n
+_Project Motivation:_ Marcus Horenstein (project author) is a freshman electrical engineering student @Purdue University pursuing a career in power generation/transmission or embedded systems. The project is a learning experience for both fields. \n
 _Project Overview:_ 
 - A logger reads serial output from a victron mppt, stores the data in an sql db file.
 - A relay controller opens or closes the relay based on the most recent battery data. The load is a ==65W== Honeywell fan that provides temp regulation. At 13.55V, relay is closed. At 12.3V, relay is opened.
