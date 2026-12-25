@@ -105,23 +105,43 @@ float parseCurrent(char arrayOfAmpereValue[])
 double parseVoltage(char arrayOfBattVoltValue[])
 {
 	double battVoltValue;
-	// value comes out as V 13.1234, so it was easier to do this instead of a loop so we could avoid dec point
+	if(arrayOfBattVoltValue[7] == '\r') // checks if its a single or double digit voltage
+	{
+	// value comes out as V 131234, so we have to use a different method to get the decimal point
 	battVoltValue = arrayOfBattVoltValue[2] - '0'; // converts the first digit to a number
 	battVoltValue *= 10;
 	battVoltValue += arrayOfBattVoltValue[3] - '0';
 	battVoltValue += (double)(arrayOfBattVoltValue[4] - '0') / 10;
 	battVoltValue += (double)(arrayOfBattVoltValue[5] - '0') / 100;
+	}
+	else
+	{
+		// could come out as 91234, so need to use a different method to get the decimal point
+		battVoltValue = arrayOfBattVoltValue[2] - '0';
+		battVoltValue += (double)(arrayOfBattVoltValue[3] - '0') / 10;
+		battVoltValue += (double)(arrayOfBattVoltValue[4] - '0') / 100;
+	}
 	return battVoltValue;
 }
 
 double parsePanelVoltage(char arrayOfPanelVoltageValue[])
 {
 	double panelVoltageValue;
-	panelVoltageValue = arrayOfPanelVoltageValue[4] - '0';
-	panelVoltageValue *= 10;
-	panelVoltageValue += arrayOfPanelVoltageValue[5] - '0';
-	panelVoltageValue += (double)(arrayOfPanelVoltageValue[6] - '0') / 10;
-	panelVoltageValue += (double)(arrayOfPanelVoltageValue[7] - '0') / 100;
+	if(arrayOfPanelVoltageValue[9] == '\r') // checks if its a single or double digit voltage
+	{
+		// same logic as battVoltValue
+		panelVoltageValue = arrayOfPanelVoltageValue[4] - '0';
+		panelVoltageValue *= 10;
+		panelVoltageValue += arrayOfPanelVoltageValue[5] - '0';
+		panelVoltageValue += (double)(arrayOfPanelVoltageValue[6] - '0') / 10;
+		panelVoltageValue += (double)(arrayOfPanelVoltageValue[7] - '0') / 100;
+	}
+	else
+	{
+		panelVoltageValue = arrayOfPanelVoltageValue[4] - '0';
+		panelVoltageValue += (double)(arrayOfPanelVoltageValue[5] - '0') / 10;
+		panelVoltageValue += (double)(arrayOfPanelVoltageValue[6] - '0') / 100;
+	}
 	return panelVoltageValue;
 }
 double parsePanelPower(char arrayOfPanelPowerValue[])
@@ -300,7 +320,7 @@ int main()
 	victronSettings.c_cflag = victronSettings.c_cflag & ~PARENB; // this turns off parity: "keep the c_cflag variable the same, just remove the parity bit"
 	victronSettings.c_cflag = victronSettings.c_cflag & ~CSTOPB; // turns off second stop bit, now we just have one stop bit
 	victronSettings.c_cflag |= CS8; // 8 bits transmitted at a time
-	victronSettings.c_cflag |= CREAD | CLOCAL; // I still need to learn wtf this does
+	victronSettings.c_cflag |= CREAD | CLOCAL; // CREAD: read the data, CLOCAL: local line, don't change port settings
 
 	victronSettings.c_lflag = 0;
 	victronSettings.c_iflag = 0;
