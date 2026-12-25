@@ -1,6 +1,7 @@
 # An off-grid, diy solar charging system.
 
 
+
 _Project Motivation:_ Marcus Horenstein (project author) is a freshman electrical engineering student @Purdue University pursuing a career in power generation/transmission or embedded systems. The project is a learning experience for both fields.
 
 _Project Overview:_ 
