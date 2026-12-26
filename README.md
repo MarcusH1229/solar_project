@@ -18,7 +18,7 @@ _Project Materials:_
 - Relay: SB Components Pi Relay HAT
 - Inverter: ==inverter_info_here==
 - Wiring: 10 AWG PV wire w/ mc4 connectors; 14 AWG Wire
-- Container: <mark>40<\mark> Gallon Heavy Duty Waterproof Storage Container (holes drilled in bottom for ventalation and wiring)
+- Container: <mark>40</mark> Gallon Heavy Duty Waterproof Storage Container (holes drilled in bottom for ventalation and wiring)
 - Solar Panel Mount: 4 cinder blocks, 4 2-by-4s
 
 _Schematic:_
