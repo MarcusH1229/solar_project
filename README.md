@@ -1,4 +1,4 @@
-# An off-grid, diy solar charging system.
+# An off-grid, diy solar charging system
 
 
 
@@ -10,8 +10,6 @@ _Project Overview:_
 - A grapher reads the db file and creates graphs for data analysis.
 - Logger is in C, controller and grapher are in python. 
 
-
-
 _Project Materials:_ 
 - Compute: Raspberry Pi 5
 - Solar Energy: Renogy 100W Solar Panel
@@ -22,3 +20,6 @@ _Project Materials:_
 - Wiring: 10 AWG PV wire w/ mc4 connectors; 14 AWG Wire
 - Container: ==40 or 27== Gallon Heavy Duty Waterproof Storage Container (holes drilled in bottom for ventalation and wiring)
 - Solar Panel Mount: 4 cinder blocks, 4 2-by-4s
+
+_Schematic:_
+<img width="1962" height="1124" alt="Screenshot 2026-12-25 021454" src="https://github.com/user-attachments/assets/1f266422-b7f0-4fd0-ba74-0eb3a9a5d56e" />
