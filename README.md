@@ -4,7 +4,7 @@
 
 _Project Motivation:_ 
 
-Marcus Horenstein (project author) is a freshman electrical engineering student @Purdue University pursuing a career in power generation/transmission or embedded systems. The project is a learning experience for both fields.
+Marcus Horenstein (project author) is a freshman electrical engineering student @Purdue University pursuing a career in power generation/transmission or embedded systems. This independent project is a learning experience for both fields.
 
 _Project Overview:_ 
 - A logger reads serial output from a victron mppt, stores the data in an sql db file.
